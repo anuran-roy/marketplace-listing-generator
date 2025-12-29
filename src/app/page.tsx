@@ -74,7 +74,6 @@ export default function Community() {
         author_name: "",
         tags: "",
       });
-      // Component will refetch on mount or we could use a key to force refresh
       window.location.reload();
     }
   };
@@ -126,58 +125,23 @@ export default function Community() {
         </div>
       </header>
 
-      <main className="relative">
-        <section className="py-20 px-6">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/5 border border-border text-sm text-foreground/60"
-            >
-              <Sparkles className="h-4 w-4 text-primary" />
-              Sharepoint 2.0: Community-powered data sharing
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-5xl md:text-7xl font-bold tracking-tight"
-            >
-              Unlock data with{" "}
-              <span className="text-primary">
-                Magic Keys
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-lg text-foreground/50 max-w-2xl mx-auto"
-            >
-              The ultimate marketplace for shared documents, data, and knowledge.
-              Powered by Alchemyst AI's Magic Key technology.
-            </motion.p>
-          </div>
-        </section>
-
+      <main className="relative pt-20">
         <section className="px-6 pb-20">
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-7xl mx-auto space-y-12">
+            <div className="text-center space-y-4 mb-16">
+              <motion.h1 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-4xl md:text-6xl font-semibold tracking-tight"
+              >
+                Use cases from Alchemyst users
+              </motion.h1>
+            </div>
+            
             <SharedItemList />
           </div>
         </section>
       </main>
-
-      <footer className="border-t border-border py-20 px-6 bg-foreground/[0.02]">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center space-y-4">
-            <h2 className="text-3xl font-bold">Featured Snippets</h2>
-            <p className="text-foreground/50">Curated data from our community contributors</p>
-          </div>
-          <SharedItemList asFooter={true} />
-        </div>
-      </footer>
 
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
         <DialogContent className="bg-card border-border text-foreground max-w-md rounded-3xl">
